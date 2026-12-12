@@ -1894,7 +1894,10 @@
   buildXmasPrepGallery('xmas-prep-gallery');
 
   // ---- 2026 Christmas Party gallery (G. Pedro Street) — empty for now, ready for more photos ----
-  const gpedroXmasPartyImages = []; // add filenames here as photos are uploaded, e.g. 'gpedro-xmas-party-01.jpg'
+  const gpedroXmasPartyImages = Array.from({length: 9}, (_, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    return 'gpedro-xmas-party-' + n + '.jpg';
+  });
   function buildGpedroXmasPartyGallery(containerId, emptyNoteId){
     const el = document.getElementById(containerId);
     const note = document.getElementById(emptyNoteId);
