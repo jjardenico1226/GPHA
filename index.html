@@ -158,7 +158,7 @@
   .section-head p{color:var(--ink-soft);}
 
   /* home quick cards */
-  .quick-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .quick-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;}
   .quick-card{
     background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--green);
     padding:22px; border-radius:var(--radius);
@@ -584,6 +584,7 @@
         <a href="#gpedro-solar">Street Solar Panel Installation</a>
         <a href="#gpedro-submeter">CCTV Sub-Meter Installation</a>
         <a href="#gpedro-ethernet">CCTV Ethernet Cable Re-layout</a>
+        <a href="#gpedro-christmas-party">2026 Christmas Party</a>
       </div>
     </details>
 
@@ -609,6 +610,7 @@
         <a href="#about" data-ayear="2024">2024 Officers</a>
         <a href="#about" data-ayear="2025">2025 Officers</a>
         <a href="#about" data-ayear="2026">2026 Officers</a>
+        <a href="#about" data-ayear="2027">2027 Officers</a>
       </div>
     </details>
 
@@ -710,7 +712,7 @@
           <a href="#projects">View 2026 projects →</a>
         </div>
         <div class="quick-card gold">
-          <h3>2026 Officers</h3>
+          <h3>2027 Officers</h3>
           <p>Meet the current set of HOA officers serving the association this year, led by President Mako Dizon.</p>
           <a href="#about">Meet the officers →</a>
         </div>
@@ -718,6 +720,11 @@
           <h3>Emergency numbers</h3>
           <p>Police, fire, hospital, and disaster hotlines for Mandaluyong City, on hand when you need them.</p>
           <a href="#contact">Get emergency numbers →</a>
+        </div>
+        <div class="quick-card">
+          <h3>🎄 Christmas Party 2026</h3>
+          <p>Relive the neighborhood's Christmas Party with photos from the night.</p>
+          <a href="#gpedro-christmas-party">See our Christmas Party pictures →</a>
         </div>
       </div>
     </div>
@@ -1266,6 +1273,32 @@
           </form>
         </div>
       </div>
+
+      <hr class="section-divider" />
+
+      <div id="gpedro-christmas-party">
+        <div class="section-head" style="margin-top:8px;">
+          <h3 class="subsection-title">🎄 2026 Christmas Party</h3>
+          <p>Photos from the neighborhood's Christmas Party. More pictures will be added here soon.</p>
+        </div>
+        <p class="gallery-label">Christmas Party pictures</p>
+        <div class="gallery-grid" id="gpedro-xmas-party-gallery">
+          <!-- images injected by JS -->
+        </div>
+        <p class="placeholder-note" id="gpedro-xmas-party-empty">No pictures uploaded yet — check back soon!</p>
+
+        <div class="comment-section" data-comments-key="gpedro-christmas-party">
+          <h3 class="comment-heading">Comments</h3>
+          <p class="comment-sub">Leave a kind word or a shout-out for the volunteers — let's keep it positive.</p>
+          <div class="comment-list"></div>
+          <form class="comment-form" onsubmit="return false;">
+            <input type="text" class="comment-name" placeholder="Your name" maxlength="60" required />
+            <textarea class="comment-text" placeholder="Write something nice..." maxlength="400" rows="3" required></textarea>
+            <div class="comment-error" role="alert"></div>
+            <button type="submit" class="btn btn-gold comment-submit">Post comment</button>
+          </form>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1343,7 +1376,8 @@
         <button class="year-tab" data-ayear="2023">2023</button>
         <button class="year-tab" data-ayear="2024">2024</button>
         <button class="year-tab" data-ayear="2025">2025</button>
-        <button class="year-tab active" data-ayear="2026">2026</button>
+        <button class="year-tab" data-ayear="2026">2026</button>
+        <button class="year-tab active" data-ayear="2027">2027</button>
       </div>
 
       <div class="year-panel" data-group="about" data-ayear="2019">
@@ -1404,7 +1438,17 @@
         </ul>
       </div>
 
-      <div class="year-panel active" data-group="about" data-ayear="2026">
+      <div class="year-panel" data-group="about" data-ayear="2026">
+        <ul class="officer-list">
+          <li><span class="role">President</span><span class="name">Mako Dizon</span></li>
+          <li><span class="role">Vice President</span><span class="name">Richard Barangan</span></li>
+          <li><span class="role">Treasurer</span><span class="name">Jeffrey Jardenico</span></li>
+          <li><span class="role">Auditor</span><span class="name">Norvin Villa</span></li>
+          <li><span class="role">Secretary</span><span class="name">Jennie Chan</span></li>
+          <li><span class="role">Sergeant-at-Arms</span><span class="name">David Pantalla<br>Ronald Famy</span></li>
+        </ul>
+      </div>
+      <div class="year-panel active" data-group="about" data-ayear="2027">
         <ul class="officer-list">
           <li><span class="role">President</span><span class="name">Mako Dizon</span></li>
           <li><span class="role">Vice President</span><span class="name">Richard Barangan</span></li>
@@ -1480,7 +1524,7 @@
     PAGE_GROUPS[pageKey].forEach(id => { ANCHOR_TO_PAGE[id] = pageKey; });
   });
   // Sub-anchors living inside the "G. Pedro Street" page
-  ['gpedro-cleaning','gpedro-drainage','gpedro-mass','gpedro-signage','gpedro-solar','gpedro-submeter','gpedro-ethernet']
+  ['gpedro-cleaning','gpedro-drainage','gpedro-mass','gpedro-signage','gpedro-solar','gpedro-submeter','gpedro-ethernet','gpedro-christmas-party']
     .forEach(id => { ANCHOR_TO_PAGE[id] = 'gpedro-street'; });
   // Sub-anchors living inside the "Brgy New Zaniga" page
   ['brgy-assembly','trash-to-cashback']
@@ -1848,6 +1892,32 @@
     });
   }
   buildXmasPrepGallery('xmas-prep-gallery');
+
+  // ---- 2026 Christmas Party gallery (G. Pedro Street) — empty for now, ready for more photos ----
+  const gpedroXmasPartyImages = []; // add filenames here as photos are uploaded, e.g. 'gpedro-xmas-party-01.jpg'
+  function buildGpedroXmasPartyGallery(containerId, emptyNoteId){
+    const el = document.getElementById(containerId);
+    const note = document.getElementById(emptyNoteId);
+    if(!el) return;
+    if(gpedroXmasPartyImages.length === 0){
+      if(note) note.style.display = 'block';
+      return;
+    }
+    if(note) note.style.display = 'none';
+    gpedroXmasPartyImages.forEach((src, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'View Christmas Party photo ' + (idx + 1));
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '2026 Christmas Party, photo ' + (idx + 1);
+      img.loading = 'lazy';
+      btn.appendChild(img);
+      btn.addEventListener('click', () => openLightbox(src, img.alt));
+      el.appendChild(btn);
+    });
+  }
+  buildGpedroXmasPartyGallery('gpedro-xmas-party-gallery', 'gpedro-xmas-party-empty');
 
   // ---- Barangay Assembly gallery ----
   const brgyAssemblyImages = Array.from({length: 10}, (_, i) => {
