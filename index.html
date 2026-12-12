@@ -1287,11 +1287,21 @@
         </div>
         <p class="placeholder-note" id="gpedro-xmas-party-empty">No pictures uploaded yet — check back soon!</p>
 
-        <p class="gallery-label" style="margin-top:18px;">Christmas Party video</p>
-        <video class="inline-video" controls preload="metadata" playsinline>
-          <source src="gpedro-xmas-party-video-01.mp4" type="video/mp4" />
-          Your browser doesn't support embedded video. <a href="gpedro-xmas-party-video-01.mp4">Download the video</a> instead.
-        </video>
+        <p class="gallery-label" style="margin-top:18px;">Christmas Party videos</p>
+        <div class="gallery-grid">
+          <video class="inline-video" controls preload="metadata" playsinline>
+            <source src="gpedro-xmas-party-video-01.mp4" type="video/mp4" />
+            Your browser doesn't support embedded video. <a href="gpedro-xmas-party-video-01.mp4">Download the video</a> instead.
+          </video>
+          <video class="inline-video" controls preload="metadata" playsinline>
+            <source src="gpedro-xmas-party-video-02.mp4" type="video/mp4" />
+            Your browser doesn't support embedded video. <a href="gpedro-xmas-party-video-02.mp4">Download the video</a> instead.
+          </video>
+          <video class="inline-video" controls preload="metadata" playsinline>
+            <source src="gpedro-xmas-party-video-03.mp4" type="video/mp4" />
+            Your browser doesn't support embedded video. <a href="gpedro-xmas-party-video-03.mp4">Download the video</a> instead.
+          </video>
+        </div>
 
         <div class="comment-section" data-comments-key="gpedro-christmas-party">
           <h3 class="comment-heading">Comments</h3>
@@ -1900,7 +1910,7 @@
   buildXmasPrepGallery('xmas-prep-gallery');
 
   // ---- 2026 Christmas Party gallery (G. Pedro Street) — empty for now, ready for more photos ----
-  const gpedroXmasPartyImages = Array.from({length: 18}, (_, i) => {
+  const gpedroXmasPartyImages = Array.from({length: 24}, (_, i) => {
     const n = String(i + 1).padStart(2, '0');
     return 'gpedro-xmas-party-' + n + '.jpg';
   });
