@@ -230,6 +230,15 @@
   .christmas-text{flex:1; min-width:260px;}
   .christmas-text h2{font-size:1.9rem; margin-bottom:.3em; color:var(--navy-deep);}
   .christmas-text p{color:var(--ink-soft); font-size:1.05rem; margin-bottom:20px; max-width:52ch;}
+  .vote-qr-wrap{
+    flex-shrink:0; text-align:center; background:#fff; border:5px solid var(--gold);
+    border-radius:12px; padding:14px; align-self:center;
+  }
+  .vote-qr{width:140px; height:140px; display:block; margin:0 auto;}
+  .vote-qr-label{margin:8px 0 0; font-weight:700; font-size:.85rem; color:var(--navy-deep);}
+  @media (max-width:860px){
+    .vote-qr-wrap{margin:0 auto;}
+  }
   .btn-vote-blink{
     display:inline-block; padding:13px 24px; border-radius:var(--radius);
     text-decoration:none; font-weight:700; font-size:1rem; border:2px solid #7a1414;
@@ -629,6 +638,10 @@
           <h2>Cast your vote for our GPHA Officers 2027!</h2>
           <p>Help choose next year's leadership — your vote shapes who serves G. Pedro Street in 2027.</p>
           <a class="btn btn-donate-blink" href="https://gphavotingofficers.jjardenico1226.workers.dev/" target="_blank" rel="noopener">🗳️ Vote for GPHA Officers 2027</a>
+        </div>
+        <div class="vote-qr-wrap">
+          <img class="vote-qr" src="vote-qr.jpg" alt="QR code to vote for GPHA Officers 2027" />
+          <p class="vote-qr-label">Scan to vote</p>
         </div>
       </div>
     </div>
