@@ -577,14 +577,19 @@
     <details>
       <summary>G. Pedro Street <span class="caret">▾</span></summary>
       <div class="dropdown">
-        <a href="#gpedro-cleaning">Street clearing &amp; cleanliness</a>
-        <a href="#gpedro-drainage">Street Drainage Declogging</a>
-        <a href="#gpedro-mass">Street Holy Mass</a>
-        <a href="#gpedro-signage">Street Signages Post</a>
-        <a href="#gpedro-solar">Street Solar Panel Installation</a>
-        <a href="#gpedro-submeter">CCTV Sub-Meter Installation</a>
-        <a href="#gpedro-ethernet">CCTV Ethernet Cable Re-layout</a>
-        <a href="#gpedro-christmas-party">2026 Christmas Party</a>
+        <a href="#gpedro-cleaning" data-syear="2026">Street clearing &amp; cleanliness</a>
+        <a href="#gpedro-drainage" data-syear="2026">Street Drainage Declogging</a>
+        <a href="#gpedro-mass" data-syear="2026">Street Holy Mass</a>
+        <a href="#gpedro-signage" data-syear="2026">Street Signages Post</a>
+        <a href="#gpedro-solar" data-syear="2026">Street Solar Panel Installation</a>
+        <a href="#gpedro-submeter" data-syear="2026">CCTV Sub-Meter Installation</a>
+        <a href="#gpedro-ethernet" data-syear="2026">CCTV Ethernet Cable Re-layout</a>
+        <a href="#gpedro-christmas-party" data-syear="2026">2026 Christmas Party</a>
+        <span class="sub-label">By year</span>
+        <a href="#gpedro-street" data-syear="2027">2027</a>
+        <a href="#gpedro-street" data-syear="2028">2028</a>
+        <a href="#gpedro-street" data-syear="2029">2029</a>
+        <a href="#gpedro-street" data-syear="2030">2030</a>
       </div>
     </details>
 
@@ -1093,6 +1098,16 @@
         <p>A running record of clean-up, maintenance, and community activities on the street.</p>
       </div>
 
+      <div class="year-tabs" data-group="gpedro-street">
+        <button class="year-tab active" data-syear="2026">2026</button>
+        <button class="year-tab" data-syear="2027">2027</button>
+        <button class="year-tab" data-syear="2028">2028</button>
+        <button class="year-tab" data-syear="2029">2029</button>
+        <button class="year-tab" data-syear="2030">2030</button>
+      </div>
+
+      <div class="year-panel active" data-group="gpedro-street" data-syear="2026">
+
       <div id="gpedro-cleaning">
         <div class="section-head" style="margin-top:8px;">
           <h3 class="subsection-title">Street clearing &amp; cleanliness</h3>
@@ -1349,6 +1364,22 @@
           </form>
         </div>
       </div>
+
+      </div>
+
+      <div class="year-panel" data-group="gpedro-street" data-syear="2027">
+        <p class="placeholder-note">Street activity records for 2027 will be added here soon.</p>
+      </div>
+      <div class="year-panel" data-group="gpedro-street" data-syear="2028">
+        <p class="placeholder-note">Street activity records for 2028 will be added here soon.</p>
+      </div>
+      <div class="year-panel" data-group="gpedro-street" data-syear="2029">
+        <p class="placeholder-note">Street activity records for 2029 will be added here soon.</p>
+      </div>
+      <div class="year-panel" data-group="gpedro-street" data-syear="2030">
+        <p class="placeholder-note">Street activity records for 2030 will be added here soon.</p>
+      </div>
+
     </div>
   </section>
 
@@ -1547,10 +1578,10 @@
             <tr><td>19</td><td>Elizabeth Gregoria "Elizabeth" Abella</td><td>75</td></tr>
             <tr><td>20</td><td>Eliza "Liza" Anza</td><td>—</td></tr>
             <tr><td>21</td><td>Erlinda "Lyn" Cagulada</td><td>66</td></tr>
-            <tr><td>22</td><td>John Cusi</td><td>—</td></tr>
+            <tr><td>22</td><td>John Cusi</td><td>61</td></tr>
             <tr><td>23</td><td>Rosalina Villa</td><td>71</td></tr>
             <tr><td>24</td><td>Cynthia "Cynthia" Brown</td><td>—</td></tr>
-            <tr><td>25</td><td>Evelyn "Evei" Cusi</td><td>—</td></tr>
+            <tr><td>25</td><td>Evelyn "Evei" Cusi</td><td>61</td></tr>
             <tr><td>26</td><td>Mila "Mila" Real</td><td>79</td></tr>
             <tr><td>27</td><td>Alejandro "Al" Judan</td><td>60</td></tr>
             <tr><td>28</td><td>Amelita De Chavez</td><td>61</td></tr>
@@ -1690,6 +1721,7 @@
   const projectTabs = setupTabGroup('.year-tabs[data-group="projects"] .year-tab', '.year-panel[data-group="projects"]', 'data-year');
   const aboutTabs = setupTabGroup('.year-tabs[data-group="about"] .year-tab', '.year-panel[data-group="about"]', 'data-ayear');
   const duesTabs = setupTabGroup('.year-tabs[data-group="dues"] .year-tab', '.year-panel[data-group="dues"]', 'data-duestab');
+  const gpedroStreetTabs = setupTabGroup('.year-tabs[data-group="gpedro-street"] .year-tab', '.year-panel[data-group="gpedro-street"]', 'data-syear');
 
   function activate(tabsObj, value){
     tabsObj.tabs.forEach(t => t.classList.toggle('active', t.getAttribute(tabsObj.attrName) === value));
@@ -1715,7 +1747,13 @@
       closeAllMenus();
     });
   });
-  document.querySelectorAll('.dropdown a:not([data-year]):not([data-ayear]):not([data-duestab])').forEach(link => {
+  document.querySelectorAll('.dropdown a[data-syear]').forEach(link => {
+    link.addEventListener('click', () => {
+      activate(gpedroStreetTabs, link.getAttribute('data-syear'));
+      closeAllMenus();
+    });
+  });
+  document.querySelectorAll('.dropdown a:not([data-year]):not([data-ayear]):not([data-duestab]):not([data-syear])').forEach(link => {
     link.addEventListener('click', () => { closeAllMenus(); });
   });
 
